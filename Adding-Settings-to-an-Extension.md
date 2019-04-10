@@ -22,7 +22,7 @@ A setting entry in the `settings` table has this form:
 ["SettingName"] = {
 	Type = ...,
 	Default = ...,
-	NetSend = ...,
+	NetWrite = ...,
 	NetRead = ...,
 	CustomPanel = {
 		Create = ...,
@@ -41,8 +41,8 @@ Field | Description
 --- | ---
 Type | _**Optional if `NetSend`, `NetRead`, and `CustomPanel` is defined. Necessary otherwise.**_<br>Defines the expected type of value for this Setting, providing default networking and panel.<br><br>Supported types are:<br>* `TYPE_STRING`: String value _(Text field)_<br>* `TYPE_NUMBER`: Numeric value _(Number field)_<br>* `TYPE_BOOL`: Boolean value _(Checkbox with label)_<br>* `TYPE_VECTOR`: Vector _(3 number fields with save button)_<br>* `TYPE_ANGLE`: Angle _(3 number fields with save button)_<br>* `TYPE_MATRIX`: 4x4 Matrix _(4x4 number fields with save button)_<br>* `TYPE_COLOR`: Color _(Color selector with save button)_<br><br>This provides defaults for `NetSend`, `NetRead`, and `CustomPanel` and is not needed if these are overridden.
 Default | _**Necessary.**_<br>Defines the Default value for when the Extension is just loaded, or it did not receive this setting on load.
-NetSend | _**Optional.**_<br>Adds custom network handling. Should be a function that takes the value as argument, and calls `net.Write*` functions. Used with `NetRead` to send custom networking.
-NetRead | _**Optional.**_<br>Adds custom network handling. Should be a function that calls `net.Read*` functions and should return the interpreted result. Used with `NetSend` to receive custom networking.
+NetWrite | _**Optional.**_<br>Adds custom network handling. Should be a function that takes the value as argument, and calls `net.Write*` functions. Used with `NetRead` to send custom networking.
+NetRead | _**Optional.**_<br>Adds custom network handling. Should be a function that calls `net.Read*` functions and should return the interpreted result. Used with `NetWrite` to receive custom networking.
 CustomPanel | _**Optional.**_<br>Adds custom panel creation to the Extension's Settings Panel for this setting. Should be a table containing:<br>* `Create`: Function that creates and returns a panel<br>* `Set`: Function that takes the panel and the received setting value, and applies it to the panel<br>* `Get`: Function that takes the panel and returns the setting value it is set to<br><br>See [Creating a Custom Panel]().
 Save | _**Optional.**_<br>Allows custom saving behavior by replacing what value gets saved in the Config's `settings.txt` file. Should be a function that takes the setting value and returns the replacement.<br><br>Can be used with `Load` to optimize or specialize saving and loading.
 Load | _**Optional.**_<br>Allows custom loading behavior by replacing what value gets loaded from the Config's `settings.txt` file. Should be a function that takes the `JSONToTable`-interpreted value and returns the real setting.<br><br>Can be used with `Save` to read the specialized save data back into its original value.
